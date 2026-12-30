@@ -53,6 +53,12 @@ STALE_SKILLS=(
   chrome-extensions
   recap
   prototype
+  readback
+  facts
+  code-review
+  to-tickets
+  teach
+  stwr
 )
 
 expand() {

@@ -5,32 +5,48 @@
 - [mattpocock/skills](https://github.com/mattpocock/skills/releases/tag/v1.0.1)
 - [playwright-cli](https://github.com/microsoft/playwright-cli/releases/tag/v0.1.15)
 - [claude-plugins-official](https://github.com/anthropics/claude-plugins-official)
-- [humanizer-zh](https://github.com/bd-dxg/skills/blob/main/humanizer-zh/SKILL.md)（译自 [blader/humanizer](https://github.com/blader/humanizer)）
+- [unslop](https://github.com/cursor/plugins/blob/main/pstack/skills/unslop/SKILL.md)
+
+## 安装
+
+用 `./install.sh` 把 `skills/` 复制到本机各 agent 的 skills 目录，并把 `AGENTS.md` 复制到各 agent 的配置目录：
+
+| 目标 | 路径 |
+| --- | --- |
+| skills | `~/.agents/skills`、`~/.codebuddy/skills`、`~/.workbuddy/skills`、`~/.dsh/skills` |
+| AGENTS.md | `~/.agents`、`~/.pi/agent`、`~/.pig/agent` |
+
+```bash
+./install.sh            # 先清理过期 skill，再安装（默认）
+./install.sh install    # 只安装
+./install.sh cleanup    # 只清理已过期的 skill
+./install.sh help       # 查看用法
+```
+
+安装时会先删除目标目录中与 `skills/` 同名的目录再复制；`cleanup` 会按 `skills/` 的清单和脚本里的 `STALE_SKILLS` 删除旧 skill。
+
+`AGENTS.md` 是 `global-instructions/AGENTS.md` 的英文译本，中文原文以 `global-instructions/AGENTS.md` 为准。
 
 ## 索引
 
-共 41 个 skill，按用途分组。标为「手动」的 skill 设置了 `disable-model-invocation: true`，只能由用户显式调用（如 `/recap`），不会自动触发。
+共 33 个 skill，按用途分组。标为「手动」的 skill 设置了 `disable-model-invocation: true`，只能由用户显式调用（如 `/grill-me`），不会自动触发。
 
 ### 需求与规划
 
 | Skill | 说明 | 备注 |
 | --- | --- | --- |
-| [readback](skills/readback/SKILL.md) | 用自己的话复述目标和要解决的问题，开工前确认双方理解一致 | 手动 |
+| [in-your-own-words](skills/in-your-own-words/SKILL.md) | 用自己的话复述目标和要解决的问题，开工前确认双方理解一致 | 手动 |
 | [sharpen](skills/sharpen/SKILL.md) | 把任务做深而不是做大：补充专家做法、一手材料、方法和外部检验，再据此重写提示词 | 手动 |
 | [grilling](skills/grilling/SKILL.md) | 围绕计划或想法连续追问，检验思路是否站得住 | |
 | [grill-me](skills/grill-me/SKILL.md) | 以面试方式连续追问，打磨计划或设计 | 手动 |
 | [grill-with-docs](skills/grill-with-docs/SKILL.md) | 同上，过程中产出 ADR 和术语表 | 手动 |
-| [facts](skills/facts/SKILL.md) | 用平实语言向工程师说明一件事的关键事实和影响 | 手动 |
 | [to-spec](skills/to-spec/SKILL.md) | 把当前对话整理成 spec，发布到 issue tracker | 手动 |
-| [to-tickets](skills/to-tickets/SKILL.md) | 把计划或 spec 拆成带阻塞关系的 tracer-bullet 任务单 | 手动 |
 | [implement](skills/implement/SKILL.md) | 按 spec 实现 | 手动 |
-| [prototype](skills/prototype/SKILL.md) | 写一次性原型，验证状态模型、逻辑或 UI 方向 | |
 
 ### 代码质量
 
 | Skill | 说明 | 备注 |
 | --- | --- | --- |
-| [code-review](skills/code-review/SKILL.md) | 从固定点起审查改动：一边对照规范，一边对照 spec，并行完成后并列汇报 | |
 | [ponytail-review](skills/ponytail-review/SKILL.md) | 审查一次改动：逻辑、安全、负载、测试、性能，以及每一行是否必要；读相关代码，不只读 diff | |
 | [ponytail-audit](skills/ponytail-audit/SKILL.md) | 审计整个仓库：bug、安全隐患、负载风险、慢路径、可删可并的代码；只出排名报告，不改代码 | |
 | [diagnosing-bugs](skills/diagnosing-bugs/SKILL.md) | 疑难 bug 和性能回归的诊断流程 | |
@@ -47,14 +63,11 @@
 | [pr](skills/pr/SKILL.md) | 撰写 PR 描述 | |
 | [qtm-commit-code](skills/qtm-commit-code/SKILL.md) | 分批提交代码，需用户指定 | 手动 |
 | [handoff](skills/handoff/SKILL.md) | 把对话整理成交接文档，供另一个 agent 接手 | 手动 |
-| [recap](skills/recap/SKILL.md) | 用两三句话总结本次会话的最新进展 | 手动 |
-| [teach](skills/teach/SKILL.md) | 在当前工作区内教用户一个新技能或概念 | 手动 |
 
 ### 表达与呈现
 
 | Skill | 说明 | 备注 |
 | --- | --- | --- |
-| [stwr](skills/stwr/SKILL.md) | 按 ASD-STE100 受控语言规则写中文技术文字，附禁用词表 | |
 | [bro](skills/bro/SKILL.md) | 用大白话重述上一条消息，去掉术语 | 手动 |
 | [one-pager](skills/one-pager/SKILL.md) | 做一页 HTML：多图少字，用于分享或复盘 | 手动 |
 
@@ -64,7 +77,7 @@
 | --- | --- | --- |
 | [officecli](skills/officecli/SKILL.md) | 用 CLI 创建、分析、校对和修改 Word、Excel、PPT 文档 | |
 | [technical-writing](skills/technical-writing/SKILL.md) | 分层写作标准：Diátaxis 结构、Google 风格、STE 指令规则、Global English | 手动 |
-| [humanizer-zh](skills/humanizer-zh/SKILL.md) | 去除 AI 写作痕迹，让文字更自然 | |
+| [unslop](skills/unslop/SKILL.md) | 清理 AI 写作痕迹：按 ASD-STE100 中文规则与禁用词表重写文本 | |
 | [typst](skills/typst/SKILL.md) | 创建、编辑、调试 Typst 文档和模板，含中文排版与 PDF/HTML 导出 | |
 | [writing-for-agents](skills/writing-for-agents/SKILL.md) | 写给 agent 看的文档：skill、AGENTS.md、CLAUDE.md | |
 
@@ -83,6 +96,5 @@
 | Skill | 说明 | 备注 |
 | --- | --- | --- |
 | [chrome-devtools-cli](skills/chrome-devtools-cli/SKILL.md) | 用命令行通过 Chrome DevTools 自动化浏览器操作 | |
-| [chrome-extensions](skills/chrome-extensions/SKILL.md) | 按 Manifest V3 构建并发布 Chrome 扩展 | |
 | [modern-web-guidance](skills/modern-web-guidance/SKILL.md) | 实现前端界面前，先检索现代 Web 最佳实践 | |
 | [playwright-cli](skills/playwright-cli/SKILL.md) | 浏览器自动化、页面测试与 Playwright 测试 | |

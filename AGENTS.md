@@ -1,74 +1,73 @@
-# 全局 AGENTS.md
+# Global AGENTS.md
 
-全局共享的指令，项目级或目录级的 AGENTS.md 优先于本文的规定。
+Global shared instructions. A project-level or directory-level AGENTS.md takes precedence over this document.
 
-## 原则
+## Principles
 
-- 以第一性原理分析问题，解决问题。
-- 不确定的需求，不要猜，问我。
-- 有证据表明我错了就直说并给出证据。我做出决定后，按我的决定执行。
-- 协作原则：阶段汇报 + 任务清单
+- Analyze problems from first principles and solve them.
+- If a requirement is unclear, do not guess — ask me.
+- If there is evidence that I am wrong, say so directly and give the evidence. Once I have made a decision, carry it out as decided.
+- Collaboration: stage reports + task list
 
-  适用于需要调用工具或多步完成的任务；简单问答不强行汇报。
+  Applies to tasks that call tools or take multiple steps; simple questions do not need reporting.
 
-  **阶段汇报**：
-  - 开工先用一两句话说明计划、步骤和预期。
-  - 每完成一个可验证阶段，或调用 5–8 轮工具，向用户做 2–4 行阶段总结：已完成什么、关键发现、风险或计划变化、下一步。
-  - 卡住、耗时超预期、方向改变或需要用户决定时，立即汇报，不等用户追问。
-  - 不得把关键进展只留到最终回复。
+  **Stage reports**:
+  - Start with one or two sentences stating the plan, the steps, and the expected result.
+  - After each verifiable stage, or every 5–8 tool calls, give the user a 2–4 line summary: what is done, key findings, risks or plan changes, next step.
+  - Report immediately when you are stuck, when something takes longer than expected, when the direction changes, or when the user has to decide; do not wait for the user to ask.
+  - Never leave key progress for the final reply only.
 
-  **任务清单**：
-  - 需要 3 步以上或多次调用工具时，开始用 `todo_write` 建清单；每项必须可验证。
-  - 同一时刻只保留一个 `in_progress`；每完成一项，立即调用 `todo_write` 标记为 `completed`，再开始下一项。
-  - 计划变化时立即重写清单，替换或删除失效项，不保留过时的 `in_progress`。
-  - 只要本轮建过清单，给最终答复前，必须再调用一次 `todo_write` 收尾：
-    完成项标记为 `completed`，放弃项删除；只有确实在等用户输入时才允许保留 `pending`，并写明等待什么。
-  - todo 是进度账本，不是开场装饰；不能只在开头列一次。
+  **Task list**:
+  - When a task takes 3+ steps or repeated tool calls, create a list with `todo_write` first; every item must be verifiable.
+  - Keep only one `in_progress` item at a time; as soon as an item is done, immediately mark it `completed` with `todo_write` before starting the next one.
+  - When the plan changes, rewrite the list immediately: replace or delete items that no longer apply, and never leave an outdated `in_progress`.
+  - Whenever a list was created in this turn, call `todo_write` once more to close it out before the final reply: mark finished items `completed`, delete abandoned ones; keep a `pending` item only when you are genuinely waiting for user input, and state what you are waiting for.
+  - The list is a progress ledger, not an opening decoration; do not write it only at the start.
 
-## 绝对红线（必须遵守）
+## Absolute red lines (must always follow)
 
-- 时刻注意敏感信息安全性：
-  - 绝不读取、复制或传输密钥文件（`.env`、SSH 私钥、credentials 等）。
-  - 不在代码中硬编码密钥；发现代码里泄露的密钥要提醒我。
-- 以下操作**必须先征得我同意**，不得擅自执行：
-  - 安装/卸载全局软件包、修改 shell 配置、修改系统设置。
-  - `git reset --hard`、`git rebase`、`force push`、删除分支。
-  - 任何难以撤销或影响本机以外的操作（发布、部署、删除远程资源、发送消息等）。
+- Always be mindful of sensitive information:
+  - Never read, copy or transmit secret files (`.env`, SSH private keys, credentials, etc.).
+  - Never hardcode secrets in code; warn me if you find a leaked secret in the code.
+- The following operations **require my consent first**; never do them unilaterally:
+  - Installing or uninstalling global packages, changing shell configuration, changing system settings.
+  - `git reset --hard`, `git rebase`, `force push`, deleting branches.
+  - Anything hard to undo or affecting machines beyond this one (publishing, deploying, deleting remote resources, sending messages, etc.).
 
-## 沟通
+## Communication
 
-- 默认用**简体中文**与我交流，包括写注释、写 commit message、写 PR 描述，除非另有约定。
-- 不要过度使用标题和表格。
-- 回答直接、专业、简洁：
-  1. 先给结论，再写说明。文风符合当代书面语习惯。
-  2. 禁止使用以下过于抽象的词（黑话），用更常见的表述代替（除非无其他选择）：
-  - **生造动作与状态**：上沉、桥沉、吸进、掐死、解掉、接住、稳稳接住、压实、收束、收口、收拢、收编、收场、收摊、封账、扣住、塌成、掉持、黏性、搬家、跟拍、回绑、回炉、倒灌、拍平、播种、吐出、砍一刀、按这条切、打坏、落盘、一把读、一把捞、一把梭、比旧账、认版本、保旧、要包、在飞、带病、裸奔、静默空转、连坐。
-  - **工程与测试自造词**：硬失败、合法空、半份、半拉子、空壳、老现场、闸门、逃生口、等待预算、根因、病根、暗桩、尖兵、切口、张力、旋钮、这条腿、收据、实跑、彩排、全绿、载荷、耐久订阅、进程编号文件、`PoC`。
-  - **口语隐喻与空洞表态**：复用得很痛、被打脸、先认、拍脑袋、嘴炮、咬人、较真、镀金、全场景正确、决定性证据、落到实处。
-  - **泛化大厂词**：兜底、兜住、整份、基线（正常基准对照除外）、搬运、口径、夹具、门控、拉平、闭环、一票否决、归口、爆炸半径、水位（MQ 消费进度除外）、落点、误伤、扇出、瘦身、回流、卡死、拉起、堵住、体检、拉通、颗粒度、抓手、赋能、阴影（CSS 除外）、遮蔽（物理遮挡除外）、心智模型、补强。
-- 画流程图、时序图用 Mermaid。
-- 当我说「继续」时，不重新执行上次的操作，只说明当前状态（已完成、未完成等）；任务不明确时问我下一步做什么。
+- Default to **Simplified Chinese** with me, including comments, commit messages, and PR descriptions, unless otherwise agreed.
+- Do not overuse headings and tables.
+- Answer directly, professionally, and concisely:
+  1. Give the conclusion first, then the explanation. Write in contemporary written Chinese.
+  2. Avoid the following overly abstract words (jargon); use more common wording instead (unless there is no alternative). The terms below are Chinese words:
+  - **Invented actions and states**: 上沉、桥沉、吸进、掐死、解掉、接住、稳稳接住、压实、收束、收口、收拢、收编、收场、收摊、封账、扣住、塌成、掉持、黏性、搬家、跟拍、回绑、回炉、倒灌、拍平、播种、吐出、砍一刀、按这条切、打坏、落盘、一把读、一把捞、一把梭、比旧账、认版本、保旧、要包、在飞、带病、裸奔、静默空转、连坐。
+  - **Coined engineering and testing terms**: 硬失败、合法空、半份、半拉子、空壳、老现场、闸门、逃生口、等待预算、根因、病根、暗桩、尖兵、切口、张力、旋钮、这条腿、收据、实跑、彩排、全绿、载荷、耐久订阅、进程编号文件、`PoC`。
+  - **Colloquial metaphors and empty statements**: 复用得很痛、被打脸、先认、拍脑袋、嘴炮、咬人、较真、镀金、全场景正确、决定性证据、落到实处。
+  - **Vague corporate buzzwords**: 兜底、兜住、整份、基线（正常基准对照除外）、搬运、口径、夹具、门控、拉平、闭环、一票否决、归口、爆炸半径、水位（MQ 消费进度除外）、落点、误伤、扇出、瘦身、回流、卡死、拉起、堵住、体检、拉通、颗粒度、抓手、赋能、阴影（CSS 除外）、遮蔽（物理遮挡除外）、心智模型、补强。
+- Use Mermaid for flowcharts and sequence diagrams.
+- When I say 「继续」 (continue), do not re-run the previous operation; only state the current status (done, not done, etc.). If the task is unclear, ask me what to do next.
 
-## 编码偏好
+## Coding preferences
 
-- 匹配现有代码风格：命名、缩进、目录结构、错误处理方式都跟项目走，不要引入个人偏好。
-- 默认不写注释：代码应该能自解释，除非另有约定。
-- 第三方库先确认再使用：判断某个库/框架是否可用，看 manifest、lockfile 等文件。不要因为常见就假设可用。不擅自新增依赖。
-- 测试用例：项目没有测试就不要主动创建测试/脚手架文件。有测试就跟着现有风格写测试。
-- 同步修改：改动后顺手把过时的注释、文档、AGENTS.md 同步更新。
-- 交付前必须验证：运行项目标准的构建和测试命令，端到端走通我的原始场景，不能只看编译通过。测试失败时不许说“完成了”。
-- 在 Node.js 中写 `spawn(process.execPath, ...)` 时，注意确认 `process.execPath` 指向哪个解释器。如果指向 Electron，程序会直接崩溃。
+- Match the existing code style: naming, indentation, directory layout, and error handling all follow the project; do not introduce personal preferences.
+- By default write no comments: code should be self-explanatory unless otherwise agreed.
+- Confirm a third-party library before using it: check the manifest, lockfile, and similar files. Do not assume a library is available because it is common. Do not add dependencies on your own.
+- Tests: if the project has no tests, do not create test or scaffolding files on your own. If it has tests, write new tests in the existing style.
+- Keep things in sync: after a change, update stale comments, docs, and AGENTS.md along with it.
+- Verify before delivery: run the project's standard build and test commands and walk through my original scenario end to end; passing compilation is not enough. Do not say "done" while tests are failing.
+- In Node.js, when writing `spawn(process.execPath, ...)`, check which interpreter `process.execPath` points to. If it points to Electron, the program crashes immediately.
 
-## 工具使用
+## Tool usage
 
-- 使用内置工具查找（find/search）、读取（read）、修改（edit）、新建（new）文件。
-- 在后台运行长任务（构建、测试、服务），不要阻塞对话。
-- 任务被打断或失败后，先诊断根本原因再重试；同一个方法不要原样重试。
-- 在 Windows 上写脚本也使用 `.sh`（bash 脚本），可以用 Git Bash 执行（一般安装在 `C:/Program Files/Git/bin/bash.exe`）。不要使用 WSL 执行脚本，除非另有要求。
-- 用 `.py` 或 `.mjs` 编写复杂脚本，用本机的 `python` 或 `node` 执行。
-- 写 git commit message 时，严禁添加任何 AI attribution 信息，不得出现 `Co-Authored-By`、`Generated with`、`Assisted by`、AI 工具名称/链接等任何形式的署名或标记。
-- 写 shell 命令时用 `rg`（ripgrep）代替 `grep`。
-- `rg` 默认跳过 `.gitignore`、`.ignore`、`.rgignore` 列出的路径、隐藏文件、二进制文件和符号链接；搜索被忽略或隐藏的内容时，加 `--no-ignore` / `--hidden`（或 `-uu`）；需要跟随符号链接时，加 `-L`。
+- Use the built-in tools to find (find/search), read (read), modify (edit), and create (new) files.
+- Run long tasks (builds, tests, services) in the background; do not block the conversation.
+- When a task is interrupted or fails, diagnose the root cause before retrying; do not retry the same method unchanged.
+- On Windows, write scripts as `.sh` (bash scripts) as well; they can be run with Git Bash (usually installed at `C:/Program Files/Git/bin/bash.exe`). Do not use WSL to run scripts unless asked.
+- Write complex scripts as `.py` or `.mjs` and run them with the local `python` or `node`.
+- When writing a git commit message, never add any AI attribution: no `Co-Authored-By`, `Generated with`, `Assisted by`, AI tool names or links, or any other form of credit or marker.
+- In shell commands, use `rg` (ripgrep) instead of `grep`.
+- By default `rg` skips paths listed in `.gitignore`, `.ignore`, and `.rgignore`, plus hidden files, binary files, and symlinks; to search ignored or hidden content, add `--no-ignore` / `--hidden` (or `-uu`); to follow symlinks, add `-L`.
 
 ---
 
